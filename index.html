@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
 <meta name="theme-color" content="#0f172a">
 <meta name="description" content="Om Bhandari — aspiring cricketer, student and BCC co-founder.">
 
-<title>Om Bhandari | Portfolio</title>
+<title>Om Bhandari | Profile</title>
 <link rel="icon" type="image/jpeg" href="assets/images/om.jpeg">
 
 <style>
@@ -51,6 +52,60 @@ button {
 button:hover {
     transform: translateY(-3px);
     box-shadow: 0 0 20px #00e5ff;
+}
+
+/* LOADING SCREEN */
+
+#profile-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at center,#102b4b 0%,#050b18 72%);
+    transition: opacity .55s ease, visibility .55s ease;
+}
+
+#profile-loader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+    padding: 24px;
+}
+
+.loader-logo {
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 20px;
+    border: 2px solid rgba(103,232,249,.35);
+    border-top-color: #22d3ee;
+    border-right-color: #3b82f6;
+    border-radius: 50%;
+    animation: loaderSpin .85s linear infinite;
+    box-shadow: 0 0 28px rgba(34,211,238,.18);
+}
+
+.loader-title {
+    color: #e0faff;
+    font-size: clamp(1.15rem,4vw,1.6rem);
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.loader-subtitle {
+    color: #7dd3fc;
+    margin-top: 8px;
+    font-size: .78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@keyframes loaderSpin {
+    to { transform: rotate(360deg); }
 }
 
 /* BACKGROUND */
@@ -423,10 +478,30 @@ footer {
     }
 }
 
+@media(prefers-reduced-motion:reduce) {
+    #profile-loader {
+        transition: none;
+    }
+
+    .loader-logo {
+        animation-duration: 2.5s;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- LOADING SCREEN -->
+
+<div id="profile-loader" role="status" aria-live="polite">
+    <div class="loader-content">
+        <div class="loader-logo" aria-hidden="true"></div>
+        <div class="loader-title">OM BHANDARI</div>
+        <div class="loader-subtitle">Loading Profile...</div>
+    </div>
+</div>
 
 <!-- NAVIGATION -->
 
@@ -472,7 +547,7 @@ footer {
     <p><strong>Name:</strong> Om Bhandari</p>
     <p><strong>Country:</strong> India</p>
     <p><strong>Role:</strong> Student</p>
-    <p><strong>Organization:</strong> Bharat Cyber Commando (BCC)</p>
+    <p><strong>Organization:</strong> Black Core Software Technologies (BCST)</p>
 
     <p>
     I am passionate about cricket, technology, software development,
@@ -712,6 +787,37 @@ footer {
     <p>© 2026 Om Bhandari | All Rights Reserved</p>
 
 </footer>
+
+<!-- LOADING SCREEN SCRIPT -->
+
+<script>
+(() => {
+    const loader = document.getElementById('profile-loader');
+
+    if (!loader) return;
+
+    const startedAt = Date.now();
+
+    const hideLoader = () => {
+        const remaining = Math.max(0, 1100 - (Date.now() - startedAt));
+
+        window.setTimeout(() => {
+            loader.classList.add('loader-hidden');
+
+            window.setTimeout(() => loader.remove(), 650);
+        }, remaining);
+    };
+
+    if (document.readyState === 'complete') {
+        hideLoader();
+    } else {
+        window.addEventListener('load', hideLoader, { once: true });
+    }
+
+    // Fallback if an image takes too long to load.
+    window.setTimeout(hideLoader, 5000);
+})();
+</script>
 
 </body>
 </html>
